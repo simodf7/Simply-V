@@ -39,7 +39,7 @@ install: toolchain
 
 bare: install
 	cd $(BUILD_DIR) && ../configure --xlen=64 --tooldir=$(VX_TOOLDIR) && \
-  . ./ci/toolchain_env.sh && \
+  ../ci/toolchain_env.sh && \
 	$(MAKE) -C $(BUILD_DIR)/$(ZCU_PATH) bare $(VX_FLAGS)
 	mkdir -p $(BIN_DIR)
 	cp $(BUILD_DIR)/tests/bare/$(KERNEL)/$(KERNEL) $(BIN_DIR)/$(KERNEL).elf
