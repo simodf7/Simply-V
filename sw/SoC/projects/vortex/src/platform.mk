@@ -20,6 +20,8 @@ endif
 CFLAGS += -march=$(HOST_MARCH) -mabi=$(HOST_MABI)
 CPPFLAGS += -I$(HAL_LIB_DIR)/include -I$(TINYIO_DIR)/inc
 CPPFLAGS += -I$(SW_SOC_ROOT)/lib/simplyv/inc
+CPPFLAGS += -DCHUNKING=512
+
 
 ifdef SW_CONFIGS
 	CPPFLAGS += $(SW_CONFIGS)
