@@ -1141,11 +1141,7 @@ module simplyv (
 
 
 `ifdef HAS_VORTEX
-    custom_vortex #(
-        .LOCAL_AXI_DATA_WIDTH ( MBUS_DATA_WIDTH ),
-        .LOCAL_AXI_ADDR_WIDTH ( MBUS_ADDR_WIDTH ),
-        .LOCAL_AXI__ID_WIDTH  ( MBUS_ID_WIDTH   )
-    ) vortex_u (
+    custom_vortex vortex_u (
         .clk_i  ( VORTEX_clk  ),
         .rst_ni ( VORTEX_rstn ),
         .uart_tx_o ( ), // Unused 

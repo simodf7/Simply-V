@@ -80,7 +80,7 @@ module custom_top_wrapper #(
     //// custom_vortex_u -> vx_dwidth_from512_u
     localparam int unsigned VX_DATA_WIDTH = 512;
     localparam int unsigned VX_ADDR_WIDTH = 64;
-    localparam int unsigned VX_ID_WIDTH = MBUS_ID_WIDTH; // Must match axi_id_width of Vortex Subsystem
+    localparam int unsigned VX_ID_WIDTH = LOCAL_AXI_ID_WIDTH; // Must match axi_id_width of Vortex Subsystem
     `DECLARE_AXI_BUS(from_m_vortex, VX_DATA_WIDTH, VX_ADDR_WIDTH, VX_ID_WIDTH);
 
 
@@ -183,7 +183,7 @@ module custom_top_wrapper #(
     else begin : no_dwidth_conv
 
         // Pass through (XLEN == 32: MBUS is already 32 bit)
-         `ASSIGN_AXI_BUS(to_prot_conv, S_VORTEX)
+         `ASSIGN_AXI_BUS(to_prot_conv, s)
 
     end : no_dwidth_conv
     endgenerate
@@ -334,7 +334,7 @@ module custom_top_wrapper #(
 
         // Slave from Vortex (512 bit, 64-bit address clipped to MBUS_ADDR_WIDTH)
         .s_axi_awid     ( from_m_vortex_axi_awid                               ),
-        .s_axi_awaddr   ( from_m_vortex_axi_awaddr[MBUS_ADDR_WIDTH-1:0]        ),
+        .s_axi_awaddr   ( from_m_vortex_axi_awaddr[LOCAL_AXI_ADDR_WIDTH-1:0]        ),
         .s_axi_awlen    ( from_m_vortex_axi_awlen                              ),
         .s_axi_awsize   ( from_m_vortex_axi_awsize                             ),
         .s_axi_awburst  ( from_m_vortex_axi_awburst                            ),
@@ -355,7 +355,7 @@ module custom_top_wrapper #(
         .s_axi_bvalid   ( from_m_vortex_axi_bvalid                             ),
         .s_axi_bready   ( from_m_vortex_axi_bready                             ),
         .s_axi_arid     ( from_m_vortex_axi_arid                               ),
-        .s_axi_araddr   ( from_m_vortex_axi_araddr[MBUS_ADDR_WIDTH-1:0]        ),
+        .s_axi_araddr   ( from_m_vortex_axi_araddr[LOCAL_AXI_ADDR_WIDTH-1:0]        ),
         .s_axi_arlen    ( from_m_vortex_axi_arlen                              ),
         .s_axi_arsize   ( from_m_vortex_axi_arsize                             ),
         .s_axi_arburst  ( from_m_vortex_axi_arburst                            ),

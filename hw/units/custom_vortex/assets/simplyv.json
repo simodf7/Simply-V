@@ -28,6 +28,6 @@
     "dcr_size": "0x1000",
     "gpio_size": "0x10000",
     "console_size": "0x1000",
-    "extra_cflags": [],
+    "extra_cflags": ["PERF_ENABLE"],
     "debug_ila": false
 } 
