@@ -22,10 +22,10 @@ void hal_init(){
 }
 
 
-uint64_t hal_cycles(void) {
+uint64_t hal_get_cycles(void) {
     uint64_t c;
     __asm__ volatile ("csrr %0, mcycle" : "=r"(c));
     return c;
 }
-uint64_t hal_cycles_hz(void) { return HAL_CLK_HZ; }
+uint64_t hal_get_cycles_hz(void) { return HAL_CLK_HZ; }
 

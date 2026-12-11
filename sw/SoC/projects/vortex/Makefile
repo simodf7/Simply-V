@@ -12,6 +12,12 @@ KERNEL       ?= vecadd
 VX_FLAGS    := PLATFORM=simplyv CONFIG_JSON=$(CONFIG_JSON) KERNEL=$(KERNEL) HOST_XLEN=$(XLEN)
 VX_TOOLDIR  ?= $(VORTEX_ROOT)/tools
 
+ifeq ($(XLEN),64)
+STARTUP_SRC := src/startup_fpu.s
+else
+STARTUP_SRC := $(SW_SOC_ROOT)/common/startup.s
+endif 
+
 .PHONY: all pull install bare clean 
 
 all: bare
@@ -35,11 +41,11 @@ install: toolchain
 	cp $(SW_SOC_ROOT)/common/ld/variables.ld $(PLATFORM_DIR)
 	cp $(SW_SOC_ROOT)/common/ld/memory.ld $(PLATFORM_DIR)
 	cp $(SW_SOC_ROOT)/common/ld/sections.ld $(PLATFORM_DIR)
-	cp $(SW_SOC_ROOT)/common/startup.s $(PLATFORM_DIR)
+	cp $(STARTUP_SRC) $(PLATFORM_DIR)/startup.s
 
 bare: install
 	cd $(BUILD_DIR) && ../configure --xlen=64 --tooldir=$(VX_TOOLDIR) && \
-  ../ci/toolchain_env.sh && \
+  . ./ci/toolchain_env.sh && \
 	$(MAKE) -C $(BUILD_DIR)/$(ZCU_PATH) bare $(VX_FLAGS)
 	mkdir -p $(BIN_DIR)
 	cp $(BUILD_DIR)/tests/bare/$(KERNEL)/$(KERNEL) $(BIN_DIR)/$(KERNEL).elf

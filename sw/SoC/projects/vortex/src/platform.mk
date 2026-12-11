@@ -10,8 +10,8 @@ NM  = $(RV_PREFIX)nm
 CP  = $(RV_PREFIX)objcopy
 
 ifeq ($(HOST_XLEN), 64)
-HOST_MARCH ?= rv64imac_zicsr_zifencei
-HOST_MABI  ?= lp64
+HOST_MARCH ?= rv64imafdc_zicsr_zifencei
+HOST_MABI  ?= lp64d
 else
 HOST_MARCH ?= rv32imc_zicsr_zifencei
 HOST_MABI  ?= ilp32
