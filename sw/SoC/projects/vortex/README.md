@@ -1,4 +1,4 @@
-# Vortex software project for Simply-V
+# Vortex for Simply-V
 
 This project builds and runs **Vortex GPGPU** host applications on the RISC-V
 core of **Simply-V**. It uses the bare-metal
